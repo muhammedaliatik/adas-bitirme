@@ -1,25 +1,49 @@
 # Hibrit ADAS Projesi
 
 Bu proje, YOLOPv2 ile şerit/sürüş alanı segmentasyonu ve YOLO11s ile nesne
-tespitini aynı video akışında birleştirir. Mesafe, nesnenin yaklaşık gerçek
-yüksekliği ve görüntüdeki piksel yüksekliği kullanılarak tahmin edilir.
+tespitini aynı video akışında birleştirir. Güncel pipeline aşağıdaki bileşenleri
+destekler:
+
+- Pinhole kamera modeliyle yaklaşık monoküler mesafe tahmini
+- ByteTrack ile nesnelerin kareler arası takip kimliği
+- Takip edilen nesnenin yaklaşık yaklaşma hızı
+- Mesafe, hız ve nesne sınıfına dayalı açıklanabilir risk skoru
+- Yüksek risk devam ettiğinde aralıklı bip-bip uyarısı
+- Kare bazlı ölçümlerin `*_metrics.csv` dosyasına kaydedilmesi
+
+Mesafe ve hız değerleri kamera kalibrasyonu ve nesne boyutu varsayımlarına
+dayandığı için yaklaşık değerlerdir; risk skoru kesin çarpışma olasılığı olarak
+yorumlanmamalıdır.
 
 ## Çalıştırma
 
 Gerekli dosyalar aynı klasörde bulunmalıdır:
 
-- `test.mp4`
+- Giriş videosu (ör. `test.mp4`)
 - `yolopv2.pt`
 - `yolo11s.pt`
 
 ```powershell
-python hybrid_adas.py --input test.mp4 --output test_hibrit.mp4
+py -3 hybrid_adas.py --input test.mp4 --output test_hibrit.mp4
+```
+
+Çalıştırma sonunda çıktı videosuna ek olarak aynı adla bir ölçüm dosyası oluşur:
+
+```text
+test_hibrit_metrics.csv
+```
+
+Sesli uyarının çıktı MP4'üne eklenebilmesi için sistemde FFmpeg bulunmalıdır.
+Sesli uyarıyı kapatmak için:
+
+```powershell
+py -3 hybrid_adas.py --input test.mp4 --output test_hibrit.mp4 --no-audio
 ```
 
 Kısa test için:
 
 ```powershell
-python hybrid_adas.py --max-frames 100
+py -3 hybrid_adas.py --max-frames 100
 ```
 
 Notebook, deney ve görselleştirme için korunmuştur. Tekrarlanabilir ana
