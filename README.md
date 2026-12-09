@@ -48,3 +48,10 @@ py -3 hybrid_adas.py --max-frames 100
 
 Notebook, deney ve görselleştirme için korunmuştur. Tekrarlanabilir ana
 pipeline ise `hybrid_adas.py` dosyasındadır.
+
+## Test Videosu
+
+[Bip sesinin duyulduğu dashcam test videosu](dashcam_ego_ses.mp4)
+
+Bu dosya testlerde kullanılan kaynak kayıttır; videodaki bip sesleri kaynak
+videonun kendi sesindedir. ADAS tarafından işlenmiş tespit/uyarı çıktısı değildir.
