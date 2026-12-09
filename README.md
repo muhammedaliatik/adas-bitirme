@@ -53,5 +53,6 @@ pipeline ise `hybrid_adas.py` dosyasındadır.
 
 [Bip sesinin duyulduğu dashcam test videosu](dashcam_ego_ses.mp4)
 
-Bu dosya testlerde kullanılan kaynak kayıttır; videodaki bip sesleri kaynak
-videonun kendi sesindedir. ADAS tarafından işlenmiş tespit/uyarı çıktısı değildir.
+Bu video, ADAS pipeline'ının test kaydı üzerinde oluşturduğu çıktıdır. Görüntü
+üzerindeki tespit ve risk bilgilerine ek olarak, risk koşulu oluştuğunda sistemin
+ürettiği aralıklı bip-bip uyarıları MP4'e ses kanalı olarak eklenmiştir.
