@@ -1,0 +1,3 @@
+event_id,scene,start_s,end_s,crossing_s,anchor_frame,x1,y1,x2,y2,notes
+left_lane_pass,2,34.4,36.27,,,,,,,Beyaz pikap sol şeritte kalıyor ve kamera aracı sağ şeritten geçiyor.
+stationary_following,3,45.0,51.0,,,,,,,Hız göstergesi 000 km/h ve öndeki araç duruyor.

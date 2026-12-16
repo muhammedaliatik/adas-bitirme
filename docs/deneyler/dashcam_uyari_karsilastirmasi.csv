@@ -1,0 +1,7 @@
+﻿event_id,scene,rule,status,track_id,trigger_count,first_warning_s,crossing_s,lead_s,start_s,end_s
+left_lane_pass,2,legacy,no_warning_in_negative_window,,0,,,,34.4,36.27
+left_lane_pass,2,ttc_only,no_warning_in_negative_window,,0,,,,34.4,36.27
+left_lane_pass,2,ttc_and_cut_in,no_warning_in_negative_window,,0,,,,34.4,36.27
+stationary_following,3,legacy,warning_in_negative_window,,4,46.446,,,45.0,51.0
+stationary_following,3,ttc_only,no_warning_in_negative_window,,0,,,,45.0,51.0
+stationary_following,3,ttc_and_cut_in,no_warning_in_negative_window,,0,,,,45.0,51.0

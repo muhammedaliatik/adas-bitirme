@@ -1,0 +1,2 @@
+event_id,scene,start_s,end_s,crossing_s,anchor_frame,x1,y1,x2,y2,source_f0,source_f1,source_f2,source_first_frame,notes
+track_2117,1,2.0,8.4,5.5,56,1131.1,137.5,1440.6,358.0,1877,1907,1930,1852,"PREVENTION Record 4 Drive 3, camera 1, f1 source annotation"

@@ -1,0 +1,4 @@
+﻿model,event_id,crossing_s,first_prediction_s,prediction_lead_s,predicted_crossing_s,crossing_error_s,ttc_at_prediction_s,warning_lead_s
+yolo11s_stock,track_1510,5.4,5.0,0.4,5.676,0.276,6.345,
+yolo11s_stock,track_2117,5.5,4.6,0.9,4.919,-0.581,,
+yolo11s_stock,track_2181,5.3,,,,,,
