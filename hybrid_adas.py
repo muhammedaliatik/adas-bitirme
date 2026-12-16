@@ -44,6 +44,16 @@ class TrackState:
     approach_speed_mps: float = 0.0
 
 
+@dataclass(frozen=True)
+class FrameObject:
+    class_id: int
+    track_id: int | None
+    box_xyxy: tuple[float, float, float, float]
+    lane_state: bool | None
+    distance_m: float
+    risk_score: float
+
+
 # Monoküler mesafe hesabında kullanılan yaklaşık nesne yükseklikleri.
 # Bu değerler kamera kalibrasyonu yapılana kadar başlangıç varsayımlarıdır.
 
@@ -69,6 +79,11 @@ RISK_CLASS_WEIGHT: Dict[int, float] = {
     3: 1.05,  # motosiklet
     5: 1.10,  # otobüs
     7: 1.10,  # kamyon
+}
+
+DETECTOR_CLASS_IDS = {
+    "person": 0, "bicycle": 1, "car": 2, "motorcycle": 3, "motor": 3,
+    "bus": 5, "truck": 7, "traffic light": 9, "stop sign": 11,
 }
 
 
@@ -173,6 +188,7 @@ class HybridADAS:
         self.latest_driving_mask: np.ndarray | None = None
         self.latest_lane_mask: np.ndarray | None = None
         self.latest_max_risk = 0.0
+        self.latest_objects: list[FrameObject] = []
         self.high_risk_frames = 0
         self.last_warning_timestamp = -1e9
         self.warning_events: list[float] = []
@@ -186,9 +202,7 @@ class HybridADAS:
         time.sleep(0.08)
         winsound.Beep(1200, 110)
 
-    def _maybe_audio_warning(self, timestamp_s: float) -> None:
-        if not self.audio_warning:
-            return
+    def legacy_warning_due(self, timestamp_s: float) -> bool:
         if self.latest_max_risk >= 70.0:
             self.high_risk_frames += 1
         else:
@@ -198,6 +212,11 @@ class HybridADAS:
         if (self.high_risk_frames >= 3
                 and timestamp_s - self.last_warning_timestamp >= 1.5):
             self.last_warning_timestamp = timestamp_s
+            return True
+        return False
+
+    def _maybe_audio_warning(self, timestamp_s: float) -> None:
+        if self.audio_warning and self.legacy_warning_due(timestamp_s):
             self.warning_events.append(timestamp_s)
             threading.Thread(target=self._play_warning_sound, daemon=True).start()
 
@@ -251,13 +270,8 @@ class HybridADAS:
         result[lane] = (0, 255, 255)
         return result
 
-    def _is_in_ego_lane(self, x_center: int, bottom_y: int) -> bool | None:
-        """Nesnenin alt merkezinin tahmini ego şeridinde olup olmadığını bulur.
-
-        YOLOPv2 şerit maskesinde alt merkeze yakın sol ve sağ çizgiler aranır.
-        İki sınır da bulunamazsa ``None`` döner; bu durumda sesli uyarı üretmek
-        yerine güvenli tarafta kalınır.
-        """
+    def ego_lane_bounds(self, bottom_y: int) -> tuple[int, int] | None:
+        """Verilen görüntü satırına yakın tahmini sol ve sağ sınırı döndürür."""
         mask = self.latest_lane_mask
         if mask is None:
             return None
@@ -276,15 +290,22 @@ class HybridADAS:
         right_boundary = int(right.min())
         if right_boundary - left_boundary < int(width * 0.08):
             return None
-        return left_boundary <= x_center <= right_boundary
+        return left_boundary, right_boundary
+
+    def _is_in_ego_lane(self, x_center: int, bottom_y: int) -> bool | None:
+        bounds = self.ego_lane_bounds(bottom_y)
+        if bounds is None:
+            return None
+        return bounds[0] <= x_center <= bounds[1]
 
     def _draw_objects(self, frame: np.ndarray, focal_length_px: float,
-                      timestamp_s: float) -> int:
+                      timestamp_s: float, *, detection_frame: np.ndarray | None = None) -> int:
         self.latest_max_risk = 0.0
+        self.latest_objects.clear()
         # Ultralytics'in ByteTrack uygulaması kareler arasında nesne kimliklerini
         # korur. Bu kimlikler ileride göreli hız ve TTC hesabının temelidir.
         results = self.yolo11.track(
-            frame,
+            frame if detection_frame is None else detection_frame,
             conf=self.confidence,
             device=0 if self.device.startswith("cuda") else "cpu",
             tracker=self.tracker_config,
@@ -295,13 +316,16 @@ class HybridADAS:
         if not results:
             return count
 
+        names = results[0].names
         for box in results[0].boxes:
-            class_id = int(box.cls[0].item())
-            info = CLASS_INFO.get(class_id)
-            if info is None:
+            detector_class_id = int(box.cls[0].item())
+            class_id = DETECTOR_CLASS_IDS.get(names[detector_class_id].strip().lower())
+            if class_id is None:
                 continue
+            info = CLASS_INFO[class_id]
 
-            x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+            xyxy = tuple(box.xyxy[0].tolist())
+            x1, y1, x2, y2 = map(int, xyxy)
             pixel_height = max(1, y2 - y1)
             distance_m = round(
                 estimate_distance_m(info.real_height_m, pixel_height, focal_length_px), 1
@@ -342,6 +366,9 @@ class HybridADAS:
             ego_lane_state = self._is_in_ego_lane(
                 int((x1 + x2) / 2), int(y2 - 2)
             )
+            self.latest_objects.append(FrameObject(
+                class_id, track_id, xyxy, ego_lane_state, distance_m, score,
+            ))
             # Sesli uyarı yalnızca hareketli ve ego şerit sınırları içinde
             # olduğu doğrulanabilen nesnelerden üretilecek.
             if class_id in RISK_CLASS_WEIGHT and ego_lane_state is True:
@@ -359,11 +386,14 @@ class HybridADAS:
         return count
 
     def process_frame(self, frame: np.ndarray,
-                      timestamp_s: float = 0.0) -> Tuple[np.ndarray, int]:
+                      timestamp_s: float = 0.0, *, detect_on_raw: bool = False) -> Tuple[np.ndarray, int]:
         height = frame.shape[0]
         focal_length_px = focal_length_from_fov(height, self.vertical_fov_deg)
         result = self._lane_overlay(frame)
-        count = self._draw_objects(result, focal_length_px, timestamp_s)
+        count = self._draw_objects(
+            result, focal_length_px, timestamp_s,
+            detection_frame=frame if detect_on_raw else None,
+        )
         self._maybe_audio_warning(timestamp_s)
         return result, count
 

@@ -1,0 +1,10 @@
+PREVENTION Dataset, Record 4 Drive 3, front camera (camera 1)
+R. Izquierdo, A. Quintanar, I. Parra, D. Fernandez-Llorca, M. A. Sotelo, ITSC 2019
+Dataset and license: https://prevention-dataset.uah.es/
+Original video: https://prevention-dataset.uah.es/static/RECORD4/DRIVE3/video_camera1.mp4
+Original annotations: https://prevention-dataset.uah.es/static/RECORD4/DRIVE3/processed_data.zip
+
+The reference files contain the source f1 lane-crossing frame, its clip-relative
+time and the camera 1 tracked anchor box. Original frame numbers are zero-based.
+The anchor_frame field is one-based within each clip. The prepared excerpts keep
+the source frame rate of 10 fps. See the dataset's CC BY-NC-SA license notice.
