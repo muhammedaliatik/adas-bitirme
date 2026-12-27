@@ -11,6 +11,7 @@ venv/
 
 # Local videos and generated outputs
 *.mp4
+!docs/sunum/ADAS_Sunum_Yeni_Tasarim.mp4
 *.avi
 *.mov
 *.mkv

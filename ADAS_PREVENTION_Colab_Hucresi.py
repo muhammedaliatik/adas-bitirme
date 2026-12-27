@@ -43,6 +43,9 @@ runtime_files = ("hybrid_adas.py", "adas_video_experiment.py", "adas_video_evalu
 sample_files = tuple(name for case in case_ids for name in (f"{case}.mp4", f"{case}_reference.csv"))
 for bundle, members in ((video_bundle, runtime_files), (sample_bundle, sample_files)):
     with ZipFile(bundle) as archive:
+        if bundle == video_bundle:
+            members += tuple(name for name in ("adas_video_summary.py", "adas_track_recovery.py")
+                             if name in archive.namelist())
         for member in members:
             with archive.open(member) as source, (local / member).open("wb") as target:
                 copyfileobj(source, target)

@@ -1,0 +1,33 @@
+﻿referans_id,kesit,sinif,tarif,ilk_isaret_s,son_isaret_s,referans_kare_adedi,dogru_eslesen_kare_adedi,en_az_bir_karede_dogru,ilk_dogru_eslesme_s,farkli_sinif_eslesme_adedi
+A01,Otoyol,Araba,Sol şeritte öndeki siyah sedan,19.986633,27.794433,8,6,1,19.986633,0
+A02,Otoyol,Araba,Sol şeritte bej hafif araç,19.986633,27.794433,9,8,1,19.986633,0
+A04,Otoyol,Araba,Karşı yönde ilk koyu mor araç,21.588233,22.389033,5,4,1,21.788433,0
+A05,Otoyol,Araba,Karşı yönde beyaz aracın sağındaki mavi gri araç,22.789433,23.390033,4,2,1,22.989633,0
+A06,Otoyol,Araba,Karşı yönde arkadan gelen açık renkli pikap,22.989633,23.790433,5,1,1,23.590233,1
+A07,Otoyol,Araba,Karşı yönde sarı bariyer uçları hizasındaki koyu gri araç,25.792433,26.593233,5,0,0,,0
+A08,Otoyol,Araba,İlk kesitin sonuna doğru karşı yöndeki ikinci gri araç,27.394033,27.794433,3,0,0,,0
+A09,Otoyol,Araba,Önde aynı yönde ilerleyen uzaktaki beyaz araba,27.193833,27.794433,4,0,0,,0
+B01,Kavşak,Araba,Önde stepneli beyaz SUV,38.605233,48.615233,9,8,1,38.605233,1
+B02,Kavşak,Araba,Önde sağ şeritteki gümüş hatchback,38.605233,48.615233,9,9,1,38.605233,0
+B03,Kavşak,Araba,Sol çim alandaki açık gri SUV,39.406033,48.615233,8,4,1,43.410033,0
+B04,Kavşak,Araba,Sol girişteki beyaz araba,38.605233,48.615233,11,8,1,41.808433,0
+B05,Kavşak,Araba,İlk olarak sağ kenara geçen beyaz SUV,38.605233,39.406033,5,4,1,38.605233,0
+B06,Kavşak,Araba,Beyaz SUV ardından çıkan gri araba,38.805433,39.606233,5,3,1,38.805433,0
+B07,Kavşak,Araba,Sağdan çıkan ilk bordo araba,39.205833,40.407033,7,4,1,39.806433,0
+B08,Kavşak,Araba,Sola dönüp sağ kenara giden ilk beyaz sedan,40.407033,41.408033,6,3,1,41.007633,0
+B09,Kavşak,Araba,Beyaz sedandan sonra sağa geçen ikinci bordo araba,40.407033,42.008633,9,3,1,41.207833,0
+B10,Kavşak,Araba,Bordo arabanın ilerisinde sağa çıkan koyu gri otomobil,40.807433,41.608233,5,2,1,41.408033,0
+B11,Kavşak,Araba,Beyaz SUV arkasından sola geçen açık gri araç,41.207833,42.208833,6,0,0,,0
+B12,Kavşak,Araba,Sağ kontrol ışığının ardından gelen ikinci beyaz sedan,41.808433,43.209833,8,5,1,42.208833,0
+B13,Kavşak,Araba,Soldan yakına giren koyu hatchback,42.008633,48.615233,10,6,1,42.208833,0
+B14,Kavşak,Araba,Kavşakta öndeki iki aracın arasından sola doğru geçen koyu araç,42.409033,48.214833,14,4,1,42.609233,0
+B15,Kavşak,Araba,Kavşaktan sağa çıkan beyaz pikap,43.810433,45.011633,7,4,1,44.210833,1
+B16,Kavşak,Araba,Beyaz pikabın ardından sağa geçen üçüncü bordo araba,44.811433,45.812433,6,3,1,45.211833,0
+B17,Kavşak,Araba,Sağdan çok yakına giren koyu araç,44.611233,48.615233,6,3,1,46.212833,0
+B18,Kavşak,Araba,Kavşak karşısında ortadaki koyu araç,45.011633,48.415033,4,1,1,46.212833,0
+B19,Kavşak,Araba,Kavşak karşısında koyu aracın sağındaki gümüş araba,45.211833,47.814433,4,0,0,,0
+B20,Kavşak,Trafik Işığı,Kavşağın solundaki ana sinyal başlığı,40.807433,48.615233,7,5,1,42.609233,0
+B21,Kavşak,Trafik Işığı,Kavşağın sağındaki ana sinyal başlığı,40.206833,48.615233,7,5,1,41.408033,0
+C01,Şeride giriş,Araba,Sağdan şeride giren gümüş araç,0.6,2.8,8,5,1,1.4,2
+C02,Şeride giriş,Araba,Sağdaki garaj önünde solda park etmiş koyu araç,2.0,2.6,4,2,1,2.4,0
+C03,Şeride giriş,Araba,Sağdaki garaj önünde sağda park etmiş koyu araç,2.2,2.6,3,2,1,2.4,0

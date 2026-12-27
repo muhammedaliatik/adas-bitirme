@@ -1,0 +1,15 @@
+﻿bolum,sinif,elle_sayilan,dogru_bulunan,dogru_bulunamayan
+Gündüz,Araba,11,10,1
+Gündüz,Trafik Işığı,2,2,0
+Gece,Araba,1,1,0
+Gece,Trafik Işığı,5,4,1
+Kar,Araba,3,2,1
+Kar,Kamyon,1,1,0
+Yağmur,Araba,3,1,2
+Yağmur,Kamyon,1,1,0
+Yağmur,Minibüs,1,0,1
+Nesne sınıfları,Araba,7,6,1
+Nesne sınıfları,Motosiklet,1,1,0
+Nesne sınıfları,Otobüs,1,1,0
+Nesne sınıfları,Trafik Işığı,2,0,2
+Nesne sınıfları,Yaya,8,5,3

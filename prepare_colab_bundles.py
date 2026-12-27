@@ -33,7 +33,7 @@ def write_bundle(output: Path, files: dict[str, Path]) -> None:
 
 def build_dashcam(video: Path, lane_model: Path, output_dir: Path) -> Path:
     code_files = (
-        "hybrid_adas.py", "adas_video_experiment.py", "adas_video_evaluation.py",
+        "hybrid_adas.py", "adas_video_experiment.py", "adas_video_evaluation.py", "adas_video_summary.py", "adas_track_recovery.py",
         "ADAS_Dashcam_Referans.csv",
     )
     output = output_dir / "ADAS_Video_Colab.zip"

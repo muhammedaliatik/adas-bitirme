@@ -10,6 +10,19 @@ destekler:
 - Mesafe, hız ve nesne sınıfına dayalı açıklanabilir risk skoru
 - Yüksek risk devam ettiğinde aralıklı bip-bip uyarısı
 - Kare bazlı ölçümlerin `*_metrics.csv` dosyasına kaydedilmesi
+- Video sonunda sınıflara göre takip sayıları ve uyarı özeti
+
+## Güncel sunum
+
+[Birleşik ADAS sunumu](docs/sunum/ADAS_Sunum_Yeni_Tasarim.mp4) gündüz, gece, kar,
+yağmur ve nesne sınıfları bölümlerini içerir. Arayüz, şerit ve sürülebilir alanı,
+nesne sınıfını, takip kimliğini, tahmini mesafeyi ve risk puanını görüntüler.
+Uyarı olayları ses ve görsel bildirimle gösterilir.
+
+Gündüz kesitlerinde 106 kare tarandı. Elle sayılan 30 arabanın 25’i ve iki trafik
+ışığının ikisi modelin ham çıktısında doğru sınıfla eşleşti. Diğer bölümlerin
+sayımı seçili örnek kareleri kapsar.
+[Ölçüm tabloları ve sunumu yeniden üretme adımları](docs/sunum/README.md)
 
 Mesafe ve hız değerleri kamera kalibrasyonu ve nesne boyutu varsayımlarına
 dayandığı için yaklaşık değerlerdir; risk skoru kesin çarpışma olasılığı olarak
@@ -27,11 +40,18 @@ Gerekli dosyalar aynı klasörde bulunmalıdır:
 py -3 hybrid_adas.py --input test.mp4 --output test_hibrit.mp4
 ```
 
-Çalıştırma sonunda çıktı videosuna ek olarak aynı adla bir ölçüm dosyası oluşur:
+Çalıştırma sonunda çıktı videosuna ek olarak iki ölçüm dosyası oluşur.
 
 ```text
 test_hibrit_metrics.csv
+test_hibrit_summary.json
 ```
+
+Video sonundaki beş saniyelik özet, en az üç karede görülen ByteTrack kimliklerini sayar.
+Her iz, karelerde en çok görülen sınıfına bir kez eklenir. `Kare bazlı tespit` her karenin
+tespit toplamını gösterir. Takip koparsa aynı nesne yeni bir kimlikle yeniden sayılabilir.
+Montaj videolarında `--scene-start-frame` ile kesim kareleri verilebilir. Özet ekranını
+atlamak için `--no-summary` kullanılır. Ses kapalıyken uyarı tetikleri yine ölçümlere yazılır.
 
 Sesli uyarının çıktı MP4'üne eklenebilmesi için sistemde FFmpeg bulunmalıdır.
 Sesli uyarıyı kapatmak için:
@@ -72,6 +92,9 @@ py -3 adas_video_evaluation.py --output-dir outputs/video_experiment_dashcam --r
 
 `preview.mp4` deneysel uyarıyı gösterir. `events.csv` uyarı zamanlarını,
 `tracks.csv` nesne başına ölçümleri, `summary.json` çalıştırma özetini içerir.
+Önizlemenin sonundaki kart, üç kuralın uyarı sayılarını yan yana gösterir.
+Kare zamanları, CSV kayıtları ve `duration_s` kaynak videoya aittir. Özet kartı
+`summary_frames` olarak ayrıca kaydedilir.
 TTC, kutu yüksekliğinin tersinin değişiminden hesaplanır. Şeride giriş süresi,
 kutunun alt orta noktasının tahmini şerit genişliğine göre yanal hareketinden
 hesaplanır. Gerçek olayların etiketleri, erken uyarı süresini ve yanlış alarmı
@@ -102,6 +125,57 @@ py -3 prepare_colab_bundles.py prevention --video video_camera1.mp4
 Oluşan ZIP dosyalarını Drive’daki `BDD100K` klasörüne yükleyin.
 [PREVENTION Colab hücresini](ADAS_PREVENTION_Colab_Hucresi.py) video deneyi
 notebook’unun sonuna ekleyerek üç klibi iki kayıtlı ağırlıkla çalıştırın.
+
+### Genişletilmiş video değerlendirmesi
+
+PREVENTION Record 4 / Drive 3 ön kamera kaydında özgün `f1` etiketinden ve hedef
+kutusundan yararlanılarak seçilen yedi giriş ile üç kontrol aralığı
+[referans dosyasında](docs/deneyler/prevention/record4_drive3_referans.csv) yer alır.
+İki gündüz kontrol aralığıyla birlikte üç uyarı kuralı aynı tespit ve takip çıktılarında
+karşılaştırılır. Şeride giriş tahmininin erkenliği, öngörülen geçiş anının hatası ve
+uyarı zamanlaması ayrı ölçülür. [Genişletilmiş deney raporu ve sonuçlar](docs/deneyler/genisletilmis_video_deneyi.md)
+
+```powershell
+py -3 adas_video_experiment.py --input dashcam_kırp.mp4 --output-dir outputs/bitirme-demo/dashcam-karsilastirma --scene-start-frame 564 1154 1541
+py -3 adas_video_experiment.py --input video_camera1.mp4 --output-dir outputs/bitirme-demo/prevention-record4-drive3 --no-summary
+py -3 adas_video_evaluation.py --suite docs/deneyler/adas_deney_listesi.csv --report-dir outputs/bitirme-demo/rapor
+```
+
+`reference_metrics.csv` her kuralın olay bazlı uyarı durumunu, `geometry_metrics.csv`
+her geçişin geometrik tahminini, `suite_summary.json` toplamları verir. Kontrol
+aralıklarındaki uyarı sayıları, yalnızca etiketlenmiş aralıkları kapsar. Geçiş etiketi
+aracın yanal hareketini belgeler. Çarpışma tehlikesi için ayrıca referans etiket gerekir.
+
+`--stabilize-lane` ile şerit sınırlarına zamansal filtre eklenebilir.
+[Beş riskli giriş ve duran trafik üzerinde karşılaştırma](docs/deneyler/serit_kararliligi_deneyi.md)
+
+`--complete-lane` seçeneği, doğrudan ölçülemeyen şerit sınırını mevcut karedeki
+çizgi parçalarından tamamlar. Karede hiçbir sınır için yeterli parça yoksa şerit
+konumu belirsiz kalır. [Çizgi tamamlama deneyi](docs/deneyler/serit_tamamlama_deneyi.md)
+
+`--recover-tracks`, kısa tespit kopukluklarında mevcut araç izini görüntü hareketiyle
+doğrular. [Kaçan hedeflerin tanısı ve aynı kliplerde tekrar deney](docs/deneyler/hedef_takip_tanisi.md)
+
+`--urgent-cut-in`, yakın şeride girişte yaklaşmayı, yanal hareketi ve sürülebilir alanı
+doğrulayıp birleşik uyarıyı öne alabilir. `--warning-audio`, birleşik uyarıları deney
+videosuna bip olarak ekler. [Beş riskli klip ve kontrol sonuçları](docs/deneyler/ttc_acil_giris_deneyi.md)
+
+`--refine-measurements`, `--recover-tracks` ile birlikte doğrulanmış araçların ölçüm
+kopukluklarını kapatır. İki şerit çizgisi ölçülemiyorsa, görünür tek çizgi üzerindeki
+ilerlemeyi TTC ile değerlendirir. [Ölçüm tanısı ve tekrar deneyi](docs/deneyler/ttc_olcum_dogrulama_deneyi.md)
+
+`--forecast-boundary`, `--refine-measurements` ile birlikte, araca yakın şerit
+sınırına göre art arda ölçülen yanal ilerlemeden kısa vadeli giriş süresini tahmin
+eder. [Şerit girişinden önceki uyarı deneyi](docs/deneyler/ttc_sinir_tahmini_deneyi.md)
+
+`--filter-ego-hood`, görüntünün alt kenarında kaputa uyan çok geniş ve basık
+araç kutularını izlemeye girmeden eler. `--show-detector-only`, desteklenen sekiz
+sınıfın geçerli kutularını takip kimliği çıkmadan da gösterir. Bu kutular TTC
+hesabına girmez.
+
+`--imminent-cut-in`, `--urgent-cut-in` ile birlikte çok yakın şerit girişinde son
+karenin yanı sıra önceki doğrulanmış yol ölçümlerini kullanır. `--export-overlay-data`,
+tüm sınıfların takip kutularını `objects.csv` dosyasına yazar.
 
 ### Pilot Sonuçları
 

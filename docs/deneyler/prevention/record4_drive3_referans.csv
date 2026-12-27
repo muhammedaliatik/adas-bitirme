@@ -1,0 +1,11 @@
+event_id,scene,start_s,end_s,crossing_s,anchor_frame,x1,y1,x2,y2,source_f0,source_f1,source_f2,notes
+track_1510_1565,1,153.5,158.5,156.5,1566,1055.6,129.6,1146.1,193.5,1536,1565,1581,Sağ komşu şeritten giriş.
+track_2117_1907,1,187.7,192.7,190.7,1908,1131.1,137.5,1440.6,358.0,1877,1907,1930,Sağ şeritten beyaz otomobilin girişi.
+track_2042_1908,1,187.8,192.8,190.8,1909,1049.1,132.9,1149.7,209.2,1889,1908,1952,Sağ şeritten öndeki ikinci otomobilin girişi.
+track_2181_1967,1,193.7,198.7,196.7,1968,1050.6,0.0,1458.5,404.5,1939,1967,2028,Sağ şeritten panelvanın girişi.
+track_2581_2310,1,228.0,233.0,231.0,2311,669.4,135.5,908.0,329.3,2268,2310,2334,Sol komşu şeritten otomobilin girişi.
+track_2779_2490,1,246.0,251.0,249.0,2491,748.5,124.8,854.2,216.9,2468,2490,2519,Sol komşu şeritten koyu renk aracın girişi.
+track_2995_2869,1,283.9,288.9,286.9,2870,768.3,106.5,931.9,238.9,2844,2869,2895,Sol komşu şeritten giriş; kamera aracı sağdaki şeritte ilerliyor.
+sol_komsu_18,1,18,25,,,,,,,,,,Sol komşu şeritte geçiş. Kamera şeridine giriş gözlenmedi.
+sol_komsu_66,1,66,73,,,,,,,,,,Soldan geçen otomobil komşu şeritte kaldı.
+ayrilan_yol_320,1,320,327,,,,,,,,,,Ayrılan yol ve ilerideki trafik. Kamera şeridine giriş gözlenmedi.

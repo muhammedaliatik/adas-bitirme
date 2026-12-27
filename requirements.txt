@@ -1,5 +1,6 @@
 numpy
 opencv-python
+Pillow>=10.1
 matplotlib
 ultralytics
 

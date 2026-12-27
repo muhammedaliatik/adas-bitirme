@@ -1,0 +1,33 @@
+﻿kesit,sinif,referans,dogru_bulunan,referansta_olup_eslesmeyen
+Otoyol,Araba,8,5,3
+Otoyol,Kamyon,0,0,0
+Otoyol,Otobüs,0,0,0
+Otoyol,Motosiklet,0,0,0
+Otoyol,Bisiklet,0,0,0
+Otoyol,Yaya,0,0,0
+Otoyol,Trafik Işığı,0,0,0
+Otoyol,Dur Levhası,0,0,0
+Kavşak,Araba,19,17,2
+Kavşak,Kamyon,0,0,0
+Kavşak,Otobüs,0,0,0
+Kavşak,Motosiklet,0,0,0
+Kavşak,Bisiklet,0,0,0
+Kavşak,Yaya,0,0,0
+Kavşak,Trafik Işığı,2,2,0
+Kavşak,Dur Levhası,0,0,0
+Şeride giriş,Araba,3,3,0
+Şeride giriş,Kamyon,0,0,0
+Şeride giriş,Otobüs,0,0,0
+Şeride giriş,Motosiklet,0,0,0
+Şeride giriş,Bisiklet,0,0,0
+Şeride giriş,Yaya,0,0,0
+Şeride giriş,Trafik Işığı,0,0,0
+Şeride giriş,Dur Levhası,0,0,0
+Gündüz toplamı,Araba,30,25,5
+Gündüz toplamı,Kamyon,0,0,0
+Gündüz toplamı,Otobüs,0,0,0
+Gündüz toplamı,Motosiklet,0,0,0
+Gündüz toplamı,Bisiklet,0,0,0
+Gündüz toplamı,Yaya,0,0,0
+Gündüz toplamı,Trafik Işığı,2,2,0
+Gündüz toplamı,Dur Levhası,0,0,0

@@ -1,0 +1,6 @@
+clip,source_group,entry_type,entry_frame,ccd_event_frame,anchor_frame_zero,x1,y1,x2,y2,notes
+000339,0051,emniyet_seridi,27,38,28,674,320,1074,550,Sağdaki kesintisiz çizgiyi aşarak giren koyu renkli araç.
+000923,0116,komsu_serit,29,30,27,800,345,1145,535,Sağ şeritten sola kıran gümüş otomobil.
+001008,0123,komsu_serit,36,38,33,795,135,1278,345,Sağ şeritte ilerlerken sola dönüp kamera şeridine giren gümüş otomobil.
+001036,0124,komsu_serit,36,42,36,650,304,845,405,Sağdan kesik ayırıcıyı geçen açık renkli otomobil.
+001254,0151,yol_baglantisi,34,42,34,712,293,875,380,Sağdaki tali yol ağzından yol kenarı çizgisini geçen koyu minibüs.

@@ -1,0 +1,3 @@
+case,output_dir,reference
+dashcam,../../outputs/bitirme-demo/dashcam-karsilastirma,../../ADAS_Dashcam_Referans.csv
+prevention_record4_drive3,../../outputs/bitirme-demo/prevention-record4-drive3,prevention/record4_drive3_referans.csv
