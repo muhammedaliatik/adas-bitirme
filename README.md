@@ -105,6 +105,15 @@ kutu alt orta noktası kaybı eklenen YOLO11s’i aynı veri üzerinde eğitir.
 [Ortak kutu hücresi](BDD100K_Ortak_Kutu_Colab_Hucresi.py), iki modelin de eşleştiği
 aynı doğrulama kutularındaki konum hatasını karşılaştırır.
 
+[YOLO11s–YOLO26s Colab T4 benchmark notebook’u](YOLO11s_vs_YOLO26s_ADAS_Colab_T4.ipynb)
+aynı BDD100K tabanlı alt kümede tespit modellerini ve optimizer ayarlarını
+karşılaştırmak için hazırlanmıştır. Veri arşivi Hugging Face’ten doğrudan Colab’ın
+geçici diskine indirilir; Google Drive bağlantısı veya koda gömülü API anahtarı
+gerektirmez. Notebook mAP doğrulaması, isteğe bağlı TensorRT FP16 ve video gecikmesi,
+ByteTrack ile izleme ve kalibre edilmiş mesafe ölçümü için ayrı hücreler içerir.
+Video/ground truth/kalibrasyon verilmediğinde ilgili ölçümler atlanır. Notebook
+çıktıları temizlenmiştir; henüz bu dosyada yayımlanmış bir benchmark sonucu yoktur.
+
 [Video deneyi notebook’u](ADAS_Video_Deneyi_Colab.ipynb), pilotta kaydedilen
 `standard_last.pt` ve `bottom_center_last.pt` dosyalarıyla çalışır. Yeni bir pilot
 koşusu için notebook’taki `pilot` klasörünü kendi çıktı klasörünüze göre ayarlayın.
